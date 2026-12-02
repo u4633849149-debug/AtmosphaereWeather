@@ -18,9 +18,8 @@ jobs:
 
       - name: Archive application
         run: |
-          cd AtmosphaereWeather
           xcodebuild archive \
-            -project AtmosphaereWeather.xcodeproj \
+            -project AtmosphaereWeather/AtmosphaereWeather.xcodeproj \
             -scheme AtmosphaereWeather \
             -configuration Release \
             -destination 'generic/platform=iOS' \
@@ -30,7 +29,6 @@ jobs:
 
       - name: Create unsigned IPA
         run: |
-          cd AtmosphaereWeather
           rm -rf Payload
           mkdir -p Payload
           cp -R "$RUNNER_TEMP/AtmosphaereWeather.xcarchive/Products/Applications/AtmosphaereWeather.app" Payload/
