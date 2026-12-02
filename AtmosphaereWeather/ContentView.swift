@@ -972,6 +972,7 @@ struct ContentView: View {
                         .font(.headline)
                         .foregroundStyle(.white)
                 }
+            }
             .onAppear {
                 locationManager.requestCurrentLocation()
             }
