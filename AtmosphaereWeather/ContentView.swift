@@ -207,10 +207,15 @@ struct WeatherDescriptor {
 
 // MARK: - Standort-Manager (CoreLocation)
 
+struct LocationCoordinate: Equatable {
+    let latitude: Double
+    let longitude: Double
+}
+
 final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
 
-    @Published var lastCoordinate: CLLocationCoordinate2D?
+    @Published var lastCoordinate: LocationCoordinate?
     @Published var statusMessage: String?
 
     override init() {
@@ -240,7 +245,7 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let loc = locations.last else { return }
         DispatchQueue.main.async {
-            self.lastCoordinate = loc.coordinate
+            self.lastCoordinate = LocationCoordinate(latitude: loc.coordinate.latitude, longitude: loc.coordinate.longitude)
         }
     }
 
@@ -287,9 +292,9 @@ final class WeatherViewModel: ObservableObject {
         }
     }
 
-    func applyStartupLocationIfNeeded(_ coord: CLLocationCoordinate2D?) {
+    func applyStartupLocationIfNeeded(_ coord: LocationCoordinate?) {
         if let coord = coord {
-            applyCoordinate(coord)
+            applyCoordinate(CLLocationCoordinate2D(latitude: coord.latitude, longitude: coord.longitude))
         } else if forecast == nil && !isLoading {
             Task {
                 await loadAllForCurrentLocation()
