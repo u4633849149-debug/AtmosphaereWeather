@@ -19,7 +19,7 @@ jobs:
       - name: Archive application
         run: |
           xcodebuild archive \
-            -project AtmosphaereWeather/AtmosphaereWeather.xcodeproj \
+            -project AtmosphaereWeather.xcodeproj \
             -scheme AtmosphaereWeather \
             -configuration Release \
             -destination 'generic/platform=iOS' \
